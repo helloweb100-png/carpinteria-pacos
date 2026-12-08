@@ -1,5 +1,5 @@
 /* =========================================================
-   Carpintería Pacos — «La veta que se abre»
+   Muebles JFH — «La veta que se abre»
    Un solo listener scroll/resize → rAF → update() de cada módulo.
    Cada módulo va en try/catch: si uno falla, nada queda vacío.
    ========================================================= */
@@ -21,7 +21,7 @@ const WHATSAPP = "525518131221";
   const easeInOut = t => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine = matchMedia('(pointer: fine)').matches;
-  const safe = (name, fn) => { try { return fn(); } catch (e) { console.warn('[pacos] módulo', name, e); } };
+  const safe = (name, fn) => { try { return fn(); } catch (e) { console.warn('[jfh] módulo', name, e); } };
 
   let vw = innerWidth, vh = innerHeight;
   const updaters = [];   // se ejecutan en scroll/resize (1 rAF compartido)
@@ -695,11 +695,11 @@ const WHATSAPP = "525518131221";
   safe('wafloat', () => {
     const w = $('#waFloat'); if (!w || !WHATSAPP) return;
     let seen = false;
-    try { seen = sessionStorage.getItem('pacosTip') === '1'; } catch (e) { }
+    try { seen = sessionStorage.getItem('jfhTip') === '1'; } catch (e) { }
     if (seen) return;
     setTimeout(() => {
       w.classList.add('show-tip');
-      try { sessionStorage.setItem('pacosTip', '1'); } catch (e) { }
+      try { sessionStorage.setItem('jfhTip', '1'); } catch (e) { }
       setTimeout(() => w.classList.remove('show-tip'), 5000);
     }, 6000);
   });
